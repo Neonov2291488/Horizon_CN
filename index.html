@@ -3,180 +3,390 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Мафія | Horizon UARP</title>
+
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --accent: #d4c4f5;
+    --panel: rgba(30, 36, 62, 0.85);
+    --border: rgba(255,255,255,0.12);
+}
+
+body {
     font-family: 'Segoe UI', Arial, sans-serif;
     color: #fff;
     min-height: 100vh;
-  }
+    overflow-x: hidden;
+}
 
-  /* Відео на фоні, крутиться по колу */
-  #bg-video {
+/* ФОНОВЕ ВІДЕО */
+#bg-video {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     z-index: -2;
-  }
-  .overlay {
+}
+
+.overlay {
     position: fixed;
     inset: 0;
     background: rgba(10, 12, 30, 0.6);
     z-index: -1;
-  }
+}
 
-  /* Привітання зверху зліва */
-  header {
+/* ЗАГОЛОВОК */
+header {
     padding: 30px 40px 10px;
-  }
-  .welcome {
+}
+
+.welcome {
     font-size: 44px;
     font-weight: 800;
     opacity: 0;
-    transform: translateY(30px);
-    animation: rise 1s ease forwards;
-  }
-  .subtitle {
+    animation: rise 0.8s ease forwards;
+}
+
+.subtitle {
     margin-top: 10px;
     font-size: 22px;
     opacity: 0;
-    transform: translateY(30px);
-    animation: rise 1s ease forwards;
-    animation-delay: 0.6s;
-  }
-  .links {
+    animation: rise 0.8s ease 0.2s forwards;
+}
+
+/* ПОСИЛАННЯ */
+.links {
     margin-top: 14px;
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
+
     opacity: 0;
-    transform: translateY(30px);
-    animation: rise 1s ease forwards;
-    animation-delay: 1.2s;
-  }
-  .links a {
-    padding: 8px 16px;
+    animation: rise 0.8s ease 0.4s forwards;
+}
+
+.links a {
+    padding: 9px 17px;
     border-radius: 10px;
+
     background: rgba(212, 196, 245, 0.15);
     border: 1px solid rgba(212, 196, 245, 0.4);
-    color: #d4c4f5;
+
+    color: var(--accent);
     text-decoration: none;
-    transition: background 0.2s;
-  }
-  .links a:hover { background: rgba(212, 196, 245, 0.35); }
 
-  @keyframes rise {
-    to { opacity: 1; transform: translateY(0); }
-  }
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
 
-  /* Склад */
-  .roster {
+.links a:hover {
+    background: rgba(212, 196, 245, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(212,196,245,0.15);
+}
+
+/* АНІМАЦІЯ ПОЯВИ */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* СКЛАД */
+.roster {
     display: flex;
     gap: 20px;
-    padding: 30px 40px;
+    padding: 60px 40px 30px;
     align-items: flex-start;
-  }
-  .tabs {
+}
+
+/* КНОПКИ */
+.tabs {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     width: 300px;
     flex-shrink: 0;
-  }
-  .tab {
+}
+
+.tab {
     padding: 16px 20px;
     border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.12);
+
+    border: 1px solid var(--border);
     background: rgba(30, 36, 62, 0.85);
+
     color: #ddd;
     font-size: 16px;
     font-weight: 600;
     text-align: left;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .tab:hover { background: rgba(60, 68, 105, 0.9); }
-  .tab.active { background: #d4c4f5; color: #111; }
 
-  .cards {
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.tab:hover {
+    background: rgba(60, 68, 105, 0.9);
+    transform: translateX(5px);
+    border-color: rgba(212,196,245,0.4);
+}
+
+.tab.active {
+    background: var(--accent);
+    color: #111;
+    box-shadow: 0 5px 20px rgba(212,196,245,0.2);
+}
+
+/* КАРТКИ */
+.cards {
     flex: 1;
     display: none;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(280px, 1fr)
+    );
+
     gap: 14px;
-  }
-  .cards.active { display: grid; }
-  .card {
+}
+
+.cards.active {
+    display: grid;
+}
+
+/* АНІМАЦІЯ КАРТОК */
+.card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+
     padding: 18px;
     border-radius: 16px;
-    background: rgba(30, 36, 62, 0.85);
-    border: 1px solid rgba(255,255,255,0.12);
-    line-height: 1.6;
-  }
-  .card b { font-size: 17px; }
-  .card a { color: #d4c4f5; text-decoration: none; }
 
-  @media (max-width: 800px) {
-    .roster { flex-direction: column; }
-    .tabs { width: 100%; }
-    .welcome { font-size: 30px; }
-  }
+    background: var(--panel);
+    border: 1px solid var(--border);
+
+    line-height: 1.6;
+
+    opacity: 0;
+    animation: cardRise 0.7s ease forwards;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212,196,245,0.5);
+    background: rgba(40, 46, 75, 0.95);
+}
+
+@keyframes cardRise {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card img {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 12px;
+    object-fit: cover;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    flex-shrink: 0;
+}
+
+.card b {
+    font-size: 17px;
+}
+
+.card a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.card a:hover {
+    opacity: 0.7;
+}
+
+/* ОПИС */
+.description {
+    margin: 0 40px 30px;
+    padding: 18px 22px;
+
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+
+    line-height: 1.6;
+    font-size: 16px;
+
+    animation: rise 0.8s ease;
+}
+
+/* МОБІЛЬНА ВЕРСІЯ */
+@media (max-width: 800px) {
+    header {
+        padding: 25px 20px 10px;
+    }
+
+    .roster {
+        flex-direction: column;
+        padding: 40px 20px 25px;
+    }
+
+    .tabs {
+        width: 100%;
+    }
+
+    .cards {
+        width: 100%;
+    }
+
+    .welcome {
+        font-size: 30px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+    }
+
+    .description {
+        margin: 0 20px 25px;
+    }
+}
+
+/* ЗМЕНШЕННЯ АНІМАЦІЙ ЗА НАЛАШТУВАННЯМИ ПРИСТРОЮ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
 </style>
 </head>
+
 <body>
 
+<!-- ФОНОВЕ ВІДЕО: НЕ ЗМІНЮЙ НАЗВУ ФАЙЛУ -->
 <video id="bg-video" autoplay muted loop playsinline>
-  <source src="1214.mp4" type="video/mp4">
+    <source src="1214.mp4" type="video/mp4">
 </video>
+
 <div class="overlay"></div>
 
 <header>
-  <h1 class="welcome">Вітаємо на нашому сайті</h1>
-  <p class="subtitle">Сайт мафії на сервері Horizon UARP</p>
-  <div class="links">
-    <a href="#">Посилання 1</a>
-    <a href="#">Посилання 2</a>
-    <a href="#">Посилання 3</a>
-  </div>
+    <h1 class="welcome">Вітаємо на нашому сайті</h1>
+
+    <p class="subtitle">
+        Сайт мафії на сервері Horizon UARP
+    </p>
+
+    <div class="links">
+        <a href="ВСТАВ_ПОСИЛАННЯ_TELEGRAM"
+           target="_blank"
+           rel="noopener noreferrer">
+            Telegram серверу Horizon RP
+        </a>
+
+        <a href="ВСТАВ_ПОСИЛАННЯ_САЙТУ"
+           target="_blank"
+           rel="noopener noreferrer">
+            Сайт серверу Horizon RP
+        </a>
+    </div>
 </header>
 
 <section class="roster">
-  <div class="tabs">
-    <button class="tab active" data-tab="leaders">Керівники мафії</button>
-    <button class="tab" data-tab="members">Учасники мафії</button>
-    <button class="tab" data-tab="tech">Технічний адміністратор</button>
-  </div>
 
-  <div class="cards active" id="leaders">
-    <div class="card"><b>Лідер</b><br>Username: Гравець1<br>Telegram: <a href="#">t.me/player1</a></div>
-    <div class="card"><b>Заступник лідера</b><br>Username: Гравець2<br>Telegram: <a href="#">t.me/player2</a></div>
-  </div>
+    <div class="tabs">
 
-  <div class="cards" id="members">
-    <div class="card"><b>Учасник</b><br>Username: Гравець3<br>Telegram: <a href="#">t.me/player3</a></div>
-    <div class="card"><b>Учасник</b><br>Username: Гравець4<br>Telegram: <a href="#">t.me/player4</a></div>
-    <div class="card"><b>Учасник</b><br>Username: Гравець5<br>Telegram: <a href="#">t.me/player5</a></div>
-  </div>
+        <button class="tab active" data-tab="leaders">
+            Керівники мафії
+        </button>
 
-  <div class="cards" id="tech">
-    <div class="card"><b>Технічний адміністратор</b><br>Username: Гравець6<br>Telegram: <a href="#">t.me/player6</a></div>
-  </div>
+        <button class="tab" data-tab="members">
+            Учасники мафії
+        </button>
+
+        <button class="tab" data-tab="tech">
+            Технічний адміністратор
+        </button>
+
+    </div>
+
+    <div class="cards active" id="leaders"></div>
+
+    <div class="cards" id="members"></div>
+
+    <div class="cards" id="tech"></div>
+
 </section>
 
-<script>
-  const tabs = document.querySelectorAll('.tab');
-  const panels = document.querySelectorAll('.cards');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      panels.forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      document.getElementById(tab.dataset.tab).classList.add('active');
-    });
-  });
-</script>
+<div class="description" id="description">
+    Тут буде опис мафії. Просто заміни цей текст на свій.
+</div>
 
-</body>
-</html>
+<script type="module">
+import players from './players.js';
+
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.cards');
+
+function renderPlayers(category) {
+    const container = document.getElementById(category);
+
+    const filteredPlayers = players.filter(
+        player => player.category === category
+    );
+
+    container.innerHTML = '';
+
+    filteredPlayers.forEach((player, index) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        card.style.animationDelay = `${index * 0.12}s`;
+
+        const avatar = document.createElement('img');
+
+        if (player.avatar) {
+            avatar
+
+2. players.js — створи файл
