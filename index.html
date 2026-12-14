@@ -12,6 +12,28 @@
       margin: 0;
       padding: 20px;
     }
+
+    /* Анімація: блок плавно підіймається знизу вгору і проявляється */
+    @keyframes riseUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .greeting, .about, .links, .members {
+      opacity: 0;
+      animation: riseUp 0.9s ease-out forwards;
+    }
+    .greeting { animation-delay: 0.1s; }
+    .about    { animation-delay: 0.4s; }
+    .links    { animation-delay: 0.7s; }
+    .members  { animation-delay: 1.0s; }
+
     .greeting {
       text-align: left;
       font-size: 32px;
@@ -40,7 +62,15 @@
       margin: 8px 0;
       padding: 10px;
       border-radius: 6px;
+      opacity: 0;
+      animation: riseUp 0.7s ease-out forwards;
     }
+    .members li:nth-child(1) { animation-delay: 1.3s; }
+    .members li:nth-child(2) { animation-delay: 1.5s; }
+    .members li:nth-child(3) { animation-delay: 1.7s; }
+    .members li:nth-child(4) { animation-delay: 1.9s; }
+    .members li:nth-child(5) { animation-delay: 2.1s; }
+    .members li:nth-child(n+6) { animation-delay: 2.3s; }
   </style>
 </head>
 <body>
