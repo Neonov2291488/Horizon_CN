@@ -26,5 +26,12 @@ export default [
         name: 'Четвертий гравець',
         telegram: 'https://t.me/username4',
         avatar: 'ПОСИЛАННЯ_НА_ФОТО'
+    },
+    {
+        category: 'interpol',
+        role: 'Інтерпол',
+        name: 'П\'ятий гравець',
+        telegram: 'https://t.me/username5',
+        avatar: 'ПОСИЛАННЯ_НА_ФОТО'
     }
 ];
