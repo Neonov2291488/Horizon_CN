@@ -23,7 +23,7 @@ export default [
     {
         category: 'tech',
         role: 'Технічний адміністратор',
-        name: 'YTNEON_2',
+        username: 'YTNEON_2',
         telegram: 'https://t.me/crypro_otvetctvenniy',
         avatar: 'https://tr.rbxcdn.com/30DAY-AvatarHeadshot-8CE8BF6C7E9A1941EAF93D738538600D-Png/150/150/AvatarHeadshot/Webp/noFilter'
     },
